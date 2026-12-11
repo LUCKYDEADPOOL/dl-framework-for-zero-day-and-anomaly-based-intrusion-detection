@@ -1,0 +1,60 @@
+project:
+  seed: 42
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  models: artifacts/models
+  preprocessing: artifacts/preprocessing
+  metrics: reports/metrics
+  figures: reports/figures
+  logs: logs
+dataset:
+  pattern: "*.parquet"
+  label_column: Label
+  normal_label: null
+  batch_rows: 65536
+  sample_fraction: 1.0
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+  unseen_attack_labels: []  # keep empty for baseline; Component 8 supplies its own holdout
+training:
+  batch_size: 256
+  epochs: 30
+  learning_rate: 0.001
+  early_stopping_patience: 5
+  dtype: float32
+  cpu_threads: 4
+models:
+  binary:
+    conv_filters: [32, 64]
+    kernel_size: 3
+    dense_units: 64
+    hidden_units: [128, 64]
+    dropout: 0.2
+  multiclass:
+    conv_filters: [32, 64]
+    kernel_size: 3
+    dense_units: 64
+    hidden_units: [128, 64]
+    dropout: 0.2
+  autoencoder:
+    dropout: 0.1
+    l2: 0.00001
+    encoder_units: [64, 32]
+    latent_units: 16
+    threshold_percentile: 99
+logging:
+  level: INFO
+  max_bytes: 5242880
+  backup_count: 3
+preprocessing:
+  exclude_columns: []
+  max_categories: 128
+zero_day:
+  withheld_category: BOTNET  # separate experiment, not baseline
+detection:
+  min_binary_confidence: 0.80
+  min_multiclass_confidence: 0.80
+  batch_size: 256

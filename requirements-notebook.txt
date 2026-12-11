@@ -1,0 +1,2 @@
+# Optional dependency for opening and running notebooks in VS Code.
+ipykernel==6.29.5

@@ -1,0 +1,8 @@
+{
+  "status": "already_present",
+  "raw_dir": "C:\\Users\\ACER\\AppData\\Local\\Temp\\pytest-of-ACER\\pytest-21\\test_eda_cli_and_download_cli0\\raw",
+  "dataset": "dhoogla/cicids2017",
+  "requested_version": 3,
+  "files_validated": 8,
+  "total_rows": 16
+}

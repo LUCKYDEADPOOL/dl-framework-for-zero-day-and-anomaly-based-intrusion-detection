@@ -1,0 +1,11 @@
+# Normalized label keys: lowercase with punctuation/whitespace removed.
+classes: [BENIGN, BOTNET, BRUTEFORCE, DDOS, DOS, INFILTRATION, PORTSCAN, WEBATTACK]
+aliases:
+  BENIGN: [benign, normal]
+  BOTNET: [bot, botnet]
+  BRUTEFORCE: [ftppatator, sshpatator, bruteforce, ftpbruteforce, sshbruteforce]
+  DDOS: [ddos]
+  DOS: [dos, doshulk, dosgoldeneye, dosslowloris, dosslowhttptest, heartbleed]
+  INFILTRATION: [infiltration, infilteration]
+  PORTSCAN: [portscan]
+  WEBATTACK: [webattack, webattackbruteforce, webattackxss, webattacksqlinjection, bruteforceweb, bruteforcexss, sqlinjection, xss]
